@@ -1,1040 +1,378 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Estudio Tabeira de Leon y Asociados</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/logo-solo.png" rel="icon">
-  <link href="assets/img/logo-solo.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Reemplazado por este link -->
-  
-
-
-  <!-- =======================================================
-  * Template Name: Gp
-  * Template URL: https://bootstrapmade.com/gp-free-multipurpose-html-bootstrap-template/
-  * Updated: Aug 15 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabeira de León &amp; Asoc. — Estudio Contable en Aiguá</title>
+  <meta name="description" content="Estudio contable con más de 10 años de experiencia en Aiguá, Uruguay. Asesoramiento fiscal, contable, laboral y financiero para empresas, cooperativas e instituciones sociales.">
+  <meta name="theme-color" content="#0d0b0b">
+  <meta property="og:title" content="Tabeira de León &amp; Asoc. — Estudio Contable">
+  <meta property="og:description" content="Asesoramiento y soluciones. Fiscal, Contable, Laboral y Financiero.">
+  <meta property="og:image" content="assets/img/logo.png">
+  <link rel="icon" href="assets/img/logo-solo.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-solo.png">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tdl.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
 </head>
 
-<body class="index-page">
+<body class="is-loading">
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
- <!-- escritorio dispositivo-->
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between desktop-nav">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tdl-logo" viewBox="4 4 298 299"><path d="M50.5 4.5H302V256L251 205V56H102Z"/><path d="M49 56H102L251 205V258H49Z"/><path d="M4 56H45V262H251V303H4Z"/></symbol>
+  </svg>
 
-      <nav id="navmenu" class="navmenu" class="centrar-nav">
-        <ul>
-          <li><a href="#hero" class="active">Inicio<br></a></li>
-          <li><a href="#about">Nosotros</a></li>
-          <li><a href="#services">Servicios</a></li>
-          <li>
-            <a href="index.html" class="logo d-flex align-items-center me-auto me-lg-0">
-              <!-- Uncomment the line below if you also wish to use an image logo -->
-              <!-- <img src="assets/img/logo.png" alt=""> -->
-              <img src="assets/img/logo-solo.png"  alt="">
-              
-            </a>
-          </li>
-          <li><a href="#portfolio">Clientes y experiencia</a></li>
-          <li><a href="#contact">Contacto</a></li>
-        </ul>
-      </nav>
-
-      
-
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__logo" viewBox="4 4 298 299"><path d="M50.5 4.5H302V256L251 205V56H102Z"/><path d="M49 56H102L251 205V258H49Z"/><path d="M4 56H45V262H251V303H4Z"/></svg>
+      <div class="preloader__bar"><i></i></div>
+      <div class="preloader__count"><span id="loadCount">0</span>%</div>
     </div>
-<!-- fin dispositivo escritorio-->
+  </div>
 
-<!-- dispositivo mobile-->
+  <div class="progress" id="progress"></div>
+  <canvas class="gl" id="gl" aria-hidden="true"></canvas>
 
-<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between mobile-nav">
-
-  <a href="index.html" class="logo d-flex align-items-center me-auto me-lg-0">
-    <!-- Uncomment the line below if you also wish to use an image logo -->
-    <!-- <img src="assets/img/logo.png" alt=""> -->
-    <img src="assets/img/logo-solo.png" alt="">
-    
-  </a>
-
-  <nav class="navmenu">
-    <ul>
-      <li><a href="#hero" class="active">Inicio<br></a></li>
-      <li><a href="#about">Nosotros</a></li>
-      <li><a href="#services">Servicios</a></li>
-      <li><a href="#portfolio">Clientes y experiencia</a></li>
-      <li><a href="#contact">Contacto</a></li>
-    </ul>
-    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-  </nav>
-
-
-</div>
-
-
-
- <!-- fin dispositivo mobile-->
-
-
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="wrap header__in">
+      <a href="#hero" class="brand" aria-label="Tabeira de León &amp; Asoc. — Inicio">
+        <svg class="brand__mark"><use href="#tdl-logo"/></svg>
+        <img class="brand__word brand__word--light" src="assets/img/brand/wordmark-light.png" alt="Tabeira de León &amp; Asoc. Estudio Contable" width="1048" height="159">
+        <img class="brand__word brand__word--dark" src="assets/img/brand/wordmark.png" alt="" width="1048" height="159">
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#hero">Inicio</a>
+        <a href="#about">Nosotros</a>
+        <a href="#services">Servicios</a>
+        <a href="#portfolio">Clientes y experiencia</a>
+        <a href="#contact">Contacto</a>
+        <a class="nav__cta" href="https://wa.me/59891994203" target="_blank" rel="noopener">Hablemos</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
   </header>
 
-  <main class="main">
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#hero">Inicio <small>01</small></a></li>
+      <li><a href="#about">Nosotros <small>02</small></a></li>
+      <li><a href="#services">Servicios <small>03</small></a></li>
+      <li><a href="#portfolio">Clientes y experiencia <small>04</small></a></li>
+      <li><a href="#contact">Contacto <small>05</small></a></li>
+    </ul>
+    <div class="mobile-menu__foot">
+      <span>Gral. Artigas 752, Aiguá 20500</span>
+      <a href="tel:+59891994203">+598 091 994 203</a>
+      <a href="mailto:info@tabeiradeleon.com">info@tabeiradeleon.com</a>
+    </div>
+  </div>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background call-to-action section">
+  <main>
 
-      <img src="assets/img/imagen-1.png" alt="" data-aos="fade-in">
-      
-      <div class="container">
-        
-     
-        <div class="row justify-content-center text-center" data-aos="fade-up" data-aos-delay="100">
-          <div class="col-xl-6 col-lg-8">
-            
-            <h2>Tabeira de León y Asoc<span>.</span></h2>
-            <p>Asesoramiento y soluciones.</p>
-          </div>
-        </div>
-
-        <div class="row gy-4 mt-5 justify-content-center" data-aos="fade-up" data-aos-delay="200">
-          <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon-box">
-              <i class="bi bi-cash-coin"></i>
-              <h3><a href="">Fiscal</a></h3>
-            </div>
-          </div>
-          <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon-box">
-              <i class="bi bi-database"></i>
-              <h3><a href="">Contable</a></h3>
-            </div>
-          </div>
-          <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon-box">
-              <i class="bi bi-currency-exchange"></i>
-              <h3><a href="">Laboral</a></h3>
-            </div>
-          </div>
-          <div class="col-xl-2 col-md-4" data-aos="fade-up" data-aos-delay="600">
-            <div class="icon-box">
-              <i class="bi bi-buildings"></i>
-              <h3><a href="">Financiero</a></h3>
-            </div>
-          </div>
-        
-        </div>
-
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row gy-4">
-          <div class="col-lg-6 order-1 order-lg-2 content">
-            <img src="assets/img/natalia.JPG" style="width: 500px;" class="img-fluid" alt="">
-          </div>
-      
-          <div class="col-lg-6 order-2 order-lg-1 content">
-            <h3 style="text-align: center; margin-top: 20px;">Tenemos compromiso con la excelencia contable</h3>
-            <div style="display: flex; justify-content: center;">
-              <img src="assets/img/logo.png" style="width: 500px;" class="img-fluid" alt="">
-            </div>
-      
-          </div>
-        </div>
-
-        <div class="col-lg-12 order-2 order-lg-1 content">
-          <p class="fst-italic">
-            Con más de 10 años de experiencia, nuestro estudio contable se especializa en ofrecer servicios integrales en contabilidad, fiscalidad y administración para empresas, cooperativas e instituciones sociales. Trabajamos con dedicación para proporcionar soluciones personalizadas, confiables y adaptadas a las necesidades de cada cliente.
-          </p>
-          <ul>
-            <li><i class="bi bi-check2-all"></i> <span>Más de una década de trayectoria en el sector contable.</span></li>
-            <li><i class="bi bi-check2-all"></i> <span>Especialización en gestión cooperativa y administración empresarial.</span></li>
-            <li><i class="bi bi-check2-all"></i> <span>Uso de tecnología avanzada, como Power BI, para análisis contables precisos.</span></li>
-            <li><i class="bi bi-check2-all"></i> <span>Atención personalizada y enfoque en el crecimiento de su negocio.</span></li>
-          </ul></div>
-      </div>
-     
-
-    </section><!-- /About Section -->
-
-        <!-- Clients Section -->
-        <section id="clients" class="clients section">
-
-          <div class="container" data-aos="fade-up" data-aos-delay="100">
-    
-            <div class="swiper init-swiper">
-              <script type="application/json" class="swiper-config">
-                {
-                  "loop": true,
-                  "speed": 600,
-                  "autoplay": {
-                    "delay": 1000
-                  },
-                  "slidesPerView": "auto",
-                  "pagination": {
-                    "el": ".swiper-pagination",
-                    "type": "bullets",
-                    "clickable": true
-                  },
-                  "breakpoints": {
-                    "320": {
-                      "slidesPerView": 2,
-                      "spaceBetween": 40
-                    },
-                    "480": {
-                      "slidesPerView": 3,
-                      "spaceBetween": 60
-                    },
-                    "640": {
-                      "slidesPerView": 4,
-                      "spaceBetween": 80
-                    },
-                    "992": {
-                      "slidesPerView": 6,
-                      "spaceBetween": 20
-                    }
-                  }
-                }
-              </script>
-              <div class="swiper-wrapper align-items-center" style="margin-bottom: 50px;">
-                <div class="swiper-slide"><img src="assets/img/empresas/1.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/2.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/3.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/4.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/5.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/6.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/7.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/8.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/9.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/10.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/11.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/12.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/13.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/14.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/15.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/16.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/17.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/18.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/19.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/20.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/21.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/22.png" class="img-fluid" alt=""></div>
-                <div class="swiper-slide"><img src="assets/img/empresas/23.png" class="img-fluid" alt=""></div>
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-    
-          </div>
-    
-        </section><!-- /Clients Section -->
-
-
-    <!-- Features Section 
-    <section id="features" class="features section">
-
-      <div class="container">
-
-        <div class="row gy-4">
-          <div class="features-image col-lg-6" data-aos="fade-up" data-aos-delay="100"><img src="assets/img/features-bg.jpg" alt=""></div>
-          <div class="col-lg-6">
-
-            <div class="features-item d-flex ps-0 ps-lg-3 pt-4 pt-lg-0" data-aos="fade-up" data-aos-delay="200">
-              <i class="bi bi-archive flex-shrink-0"></i>
-              <div>
-                <h4>Experiencia comprobada</h4>
-                <p>Una sólida trayectoria avala nuestro trabajo.</p>
-              </div>
-            </div>
-
-            <div class="features-item d-flex mt-5 ps-0 ps-lg-3" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-basket flex-shrink-0"></i>
-              <div>
-                <h4>Soluciones personalizadas</h4>
-                <p>Nos adaptamos a las necesidades específicas de cada cliente.</p>
-              </div>
-            </div>
-
-            <div class="features-item d-flex mt-5 ps-0 ps-lg-3" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-broadcast flex-shrink-0"></i>
-              <div>
-                <h4>Tecnología innovadora</h4>
-                <p>Utilizamos herramientas avanzadas para optimizar los resultados.</p>
-              </div>
-            </div>
-
-            <div class="features-item d-flex mt-5 ps-0 ps-lg-3" data-aos="fade-up" data-aos-delay="500">
-              <i class="bi bi-camera-reels flex-shrink-0"></i>
-              <div>
-                <h4>Atención cercana</h4>
-                <p>Brindamos soporte continuo y dedicado en cada etapa del proceso.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </section> Features Section -->
-
-    <!-- Services Section -->
-    <section id="services" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Servicios</h2>
-        <p>Mira nuestros servicios</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-cash-coin"></i>
-              </div>
-              <a href="liquidacion-impuestos.html" class="stretched-link">
-                <h3>Liquidación de impuestos</h3>
-              </a>
-              <p>Nos encargamos del cálculo y presentación de impuestos, asegurando el cumplimiento de las normativas fiscales vigentes.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-database"></i>
-              </div>
-              <a href="registros-contables.html" class="stretched-link">
-                <h3>Registros contables</h3>
-              </a>
-              <p>Llevamos un registro detallado y actualizado de sus operaciones financieras para garantizar una contabilidad precisa.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-easel"></i>
-              </div>
-              <a href="gestion-contable-cooperativas-agrarias.html" class="stretched-link">
-                <h3>Gestión contable para cooperativas agrarias</h3>
-              </a>
-              <p>Ofrecemos soluciones especializadas para cooperativas, optimizando su estructura contable y administrativa.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-buildings"></i>
-              </div>
-              <a href="balances-para-bancos.html" class="stretched-link">
-                <h3>Balances para bancos</h3>
-              </a>
-              <p>Elaboramos balances precisos y confiables para la presentación ante entidades bancarias.</p>
-              <a href="balances-para-bancos.html" class="stretched-link"></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-            <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-calendar4-week"></i>
-              </div>
-              <a href="liquidacion-sueldos.html" class="stretched-link">
-                <h3>Liquidación de sueldos</h3>
-              </a>
-              <p>Nos ocupamos del cálculo y liquidación de sueldos, adaptándonos a la normativa laboral vigente.</p>
-              <a href="liquidacion-sueldos.html" class="stretched-link"></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
-            <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-chat-square-text"></i>
-              </div>
-              <a href="declaraciones-juradas.html" class="stretched-link">
-                <h3>Declaraciones juradas (IRPF, IASS, FONASA)</h3>
-              </a>
-              <p>Realizamos declaraciones juradas con precisión y adaptadas a las exigencias legales.</p>
-              <a href="declaraciones-juradas.html" class="stretched-link"></a>
-            </div>
-          </div><!-- End Service Item -->
-
-
-       <!--   <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
-              <a class="btn-fondoBlanco" href="#">Ver todos los Servicios</a>
-          </div> End Service Item -->
-
-        
-        </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <section id="call-to-action" class="call-to-action section dark-background">
-
-      <img src="assets/img/estudio-blanco-negro.png" alt="">
-
-      <div class="container">
-        <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
-          <div class="col-xl-10">
-            <div class="text-center">
-              <h3>Más de 10 años de compromiso y dedicación en servicios contables y administrativos</h3>
-              <a class="cta-btn" href="https://wa.me/59891994203" target="_blank">Hablemos</a>
-            </div>
-          </div>
+    <!-- HERO -->
+    <section class="hero" id="hero" data-theme="dark">
+      <div class="hero__bg"><img src="assets/img/web/imagen-1.jpg" alt="" data-hero-bg width="1080" height="1080"></div>
+      <div class="hero__grid"></div>
+      <svg class="hero__fallback" viewBox="4 4 298 299" aria-hidden="true"><path d="M50.5 4.5H302V256L251 205V56H102Z"/><path d="M49 56H102L251 205V258H49Z"/><path d="M4 56H45V262H251V303H4Z"/></svg>
+      <div class="wrap hero__content" data-hero-content>
+        <div class="eyebrow hero__kicker" data-hero-fade>Estudio contable · Aiguá, Uruguay</div>
+        <h1 class="display hero__title" aria-label="Tabeira de León y Asoc.">
+          <span class="line" data-hero-line>Tabeira de León</span>
+          <span class="line" data-hero-line><em>y Asoc</em><span class="dot">.</span></span>
+        </h1>
+        <p class="hero__sub" data-hero-fade>Asesoramiento y soluciones.</p>
+        <div class="pillars" data-hero-fade>
+          <a class="pillar" href="#services"><span>01</span><b>Fiscal</b></a>
+          <a class="pillar" href="#services"><span>02</span><b>Contable</b></a>
+          <a class="pillar" href="#services"><span>03</span><b>Laboral</b></a>
+          <a class="pillar" href="#services"><span>04</span><b>Financiero</b></a>
         </div>
       </div>
-
+      <div class="scroll-cue" data-hero-fade>Scroll</div>
     </section>
 
-   
-    <section id="stats" class="stats section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 align-items-center justify-content-between">
-
-          <div class="col-lg-5">
-            <img src="assets/img/confianza.png" alt="" class="img-fluid">
-          </div>
-
-          <div class="col-lg-6">
-
-            <h3 class="fw-bold fs-2 mb-3">Algunos datos de nuestro estudio</h3>
-            <p>
-              Contamos con una vasta cantidad de clientes y experiencia. 
-            </p>
-
-            <div class="row gy-4">
-
-              <div class="col-lg-6">
-                <div class="stats-item d-flex">
-                  <i class="bi bi-emoji-smile flex-shrink-0"></i>
-                  <span style="font-size: 30px;">+</span>
-                  <div>
-                  <span data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1" class="purecounter"></span>
-                    <p><strong>Clientes Felices</strong> </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-lg-6">
-                <div class="stats-item d-flex">
-                  <i class="bi bi-journal-richtext flex-shrink-0"></i>
-                  <div>
-                    <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-                    <p><strong>Proyectos Finalizados</strong></p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-lg-6">
-                <div class="stats-item d-flex">
-                  <i class="bi bi-headset flex-shrink-0"></i>
-                  <div>
-                    <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
-                    <p><strong>Horas de Asistencia</strong></p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-lg-6">
-                <div class="stats-item d-flex">
-                  <i class="bi bi-people flex-shrink-0"></i>
-                  <div>
-                    <span data-purecounter-start="0" data-purecounter-end="7" data-purecounter-duration="1" class="purecounter"></span>
-                    <p><strong>Trabajadores</strong></p>
-                  </div>
-                </div>
-              </div>
-
+    <!-- ABOUT -->
+    <section class="section about" id="about" data-theme="light">
+      <div class="wrap">
+        <div class="about__top">
+          <div>
+            <div class="eyebrow" data-fade>Nosotros</div>
+            <h2 class="display about__title" style="margin-top:28px" data-words>Tenemos compromiso con la <em>excelencia</em> contable</h2>
+            <div class="about__brand">
+              <div class="logo-slot" id="logoSlot"><svg viewBox="4 4 298 299" aria-hidden="true"><path d="M50.5 4.5H302V256L251 205V56H102Z"/><path d="M49 56H102L251 205V258H49Z"/><path d="M4 56H45V262H251V303H4Z"/></svg></div>
+              <img src="assets/img/brand/wordmark.png" alt="Tabeira de León &amp; Asoc. — Estudio Contable" data-fade width="1048" height="159">
             </div>
-
           </div>
-
+          <div class="about__media">
+            <div class="about__photo" data-clip><img src="assets/img/web/natalia.jpg" alt="Tabeira de León &amp; Asoc." data-parallax="12" width="1024" height="1024"></div>
+            <div class="about__photo-tag" data-fade>+10 años</div>
+          </div>
         </div>
-
-      </div>
-
-    </section>
-
-    <!-- Testimonials Section 
-    <section id="testimonials" class="testimonials section dark-background">
-
-      <img src="assets/img/testimonials-bg.jpg" class="testimonials-bg" alt="">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div> End testimonial item -->
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-    <section id="team" class="team section">
-
-      
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Equipo</h2>
-        <p>Nuestro Equipo</p>
-      </div>
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/vir.JPG" class="img-fluid" alt="">
-              </div>
-              <div class="member-info">
-                <h4>Virginia</h4>
-                <span>Director</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/marcelo.JPG" class="img-fluid" alt="">
-               
-              </div>
-              <div class="member-info">
-                <h4>Marcelo</h4>
-                <span>Auxiliar Contable, Director en Timbó Bienes Raíces</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/analia.JPG" class="img-fluid" alt="">
-         
-              </div>
-              <div class="member-info">
-                <h4>Analía</h4>
-                <span>Asistente</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/1.png" class="img-fluid" alt="">
-         
-              </div>
-              <div class="member-info">
-                <h4>Natalia Loza Fernández Chávez</h4>
-                <span>Escribana</span>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/2.png" class="img-fluid" alt="">
-         
-              </div>
-              <div class="member-info">
-                <h4>Cesar y Asoc.</h4>
-                <span>Estudio de Abogados</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/3.png" class="img-fluid" alt="">
-         
-              </div>
-              <div class="member-info">
-                <h4>Sr. Fabian Tabeira de León </h4>
-                <span>Técnico Agropecuario & Productor</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
-            <div class="team-member">
-              <div class="member-img">
-                <img src="assets/img/4.png" class="img-fluid" alt="">
-         
-              </div>
-              <div class="member-info">
-                <h4>Daniel Rodríguez</h4>
-                <span>Arquitecto</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <section id="portfolio" class="portfolio section">
-
-      
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Galería</h2>
-        <p>AIGUÁ - NUESTRO ENTORNO DE TRABAJO</p>
-      </div>
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">Todos</li>
-            <li data-filter=".filter-app">Oficina</li>
-            <li data-filter=".filter-product">Entorno</li>
-            <li data-filter=".filter-branding">Eventos</li>
+        <div class="about__body">
+          <p class="about__lead" data-fade>Con más de 10 años de experiencia, nuestro estudio contable se especializa en ofrecer servicios integrales en contabilidad, fiscalidad y administración para empresas, cooperativas e instituciones sociales. Trabajamos con dedicación para proporcionar soluciones personalizadas, confiables y adaptadas a las necesidades de cada cliente.</p>
+          <ul class="checks" data-stagger>
+            <li>Más de una década de trayectoria en el sector contable.</li>
+            <li>Especialización en gestión cooperativa y administración empresarial.</li>
+            <li>Uso de tecnología avanzada, como Power BI, para análisis contables precisos.</li>
+            <li>Atención personalizada y enfoque en el crecimiento de su negocio.</li>
           </ul>
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/galeria/IMG_8075.jpg" class="img-fluid" alt="">
-            <!--  <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-1.jpg" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-               <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/galeria/1.JPG" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-             <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-2.jpg" title="Product 1" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                 <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/galeria/2.png" class="img-fluid" alt="">
-              <!-- <div class="portfolio-info">
-             <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-3.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/galeria/IMG_7767.jpg" class="img-fluid" alt="">
-           <!--   <div class="portfolio-info">
-           <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-5.jpg" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/galeria/3.png" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-             <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-6.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/galeria/IMG_8071.jpg" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/galeria/IMG_8074.jpg" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/galeria/IMG_8078.jpg" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/galeria/IMG_8073.jpg" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/galeria/IMG_8077.jpg" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/galeria/1.png" class="img-fluid" alt="">
-             <!-- <div class="portfolio-info">
-               <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-9.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>-->
-            </div>
-
-          </div>
-
         </div>
-
       </div>
-
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contacto</h2>
-        <p>Hablemos</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="mb-4" data-aos="fade-up" data-aos-delay="200">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60781.259947800754!2d-54.78552488186307!3d-34.23679296858527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x950b27727d61db8d%3A0xf4d9cf85ff87fade!2sGral.%20Artigas%20752%2C%2020500%20Aigu%C3%A1%2C%20Departamento%20de%20Maldonado!5e0!3m2!1ses-419!2suy!4v1733618763902!5m2!1ses-419!2suy" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div><!-- End Google Maps -->
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-geo-alt flex-shrink-0"></i>
-              <div>
-                <h3>Dirección</h3>
-                <p>Gral. Artigas 752, Aiguá 20500</p>
-              </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-telephone flex-shrink-0"></i>
-              <div>
-                <h3>Celular</h3>
-                <p>+598 091 994 203</p>
-              </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
-              <i class="bi bi-envelope flex-shrink-0"></i>
-              <div>
-                <h3>Email</h3>
-                <p>info@tabeiradeleon.com</p>
-              </div>
-            </div><!-- End Info Item -->
-
-          </div>
-
-          <div class="col-lg-8">
-            <form action="https://formsubmit.co/info@tabeiradeleon.com" method="POST" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Nombre Completo" required="">
-                </div>
-
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Ingrese su Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="Asunto" placeholder="Asunto" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" type="text" name="Mensaje" rows="6" placeholder="Escribe aquí.." required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                
-
-                  <button type="submit">Enviar Mensaje</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
-        </div>
-
+    <!-- CLIENTS -->
+    <section class="clients" id="clients" data-theme="light">
+      <div class="wrap">
+        <div class="clients__label"><span class="eyebrow">Clientes</span><span>Empresas que confían en nosotros</span></div>
       </div>
+      <div class="marquee" data-marquee="1"><div class="marquee__track"><div class="logo-chip"><img src="assets/img/empresas/1.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/2.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/3.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/4.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/5.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/6.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/7.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/8.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/9.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/10.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/11.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/12.png" alt="Cliente" loading="lazy" width="400" height="140"></div></div><div class="marquee__track" aria-hidden="true"><div class="logo-chip"><img src="assets/img/empresas/1.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/2.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/3.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/4.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/5.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/6.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/7.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/8.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/9.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/10.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/11.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/12.png" alt="Cliente" loading="lazy" width="400" height="140"></div></div></div>
+      <div class="marquee" data-marquee="-1"><div class="marquee__track"><div class="logo-chip"><img src="assets/img/empresas/12.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/13.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/14.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/15.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/16.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/17.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/18.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/19.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/20.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/21.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/22.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/23.png" alt="Cliente" loading="lazy" width="700" height="245"></div></div><div class="marquee__track" aria-hidden="true"><div class="logo-chip"><img src="assets/img/empresas/12.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/13.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/14.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/15.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/16.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/17.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/18.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/19.png" alt="Cliente" loading="lazy" width="400" height="140"></div><div class="logo-chip"><img src="assets/img/empresas/20.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/21.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/22.png" alt="Cliente" loading="lazy" width="700" height="245"></div><div class="logo-chip"><img src="assets/img/empresas/23.png" alt="Cliente" loading="lazy" width="700" height="245"></div></div></div>
+    </section>
 
-    </section><!-- /Contact Section -->
+    <!-- SERVICES -->
+    <section class="services" id="services" data-theme="dark">
+      <div class="services__pin">
+        <div class="services__track" id="svcTrack">
+          <div class="services__intro">
+            <div class="eyebrow">Servicios</div>
+            <h2 class="display sec-title" data-split>Mira nuestros <em>servicios</em></h2>
+            <p>Fiscal, contable, laboral y financiero: todo lo que su empresa necesita, en un solo estudio.</p>
+            <div class="services__hint"><span>Deslizá</span><i></i></div>
+          </div>
+          <a class="svc" href="liquidacion-impuestos.html" data-tilt>
+            <div class="svc__media"><span class="svc__num">01 / 06</span><img src="assets/img/web/servicios-1.jpg" alt="Liquidación de impuestos" loading="lazy" data-svc-img width="1024" height="648"></div>
+            <div class="svc__body">
+              <h3>Liquidación de impuestos</h3>
+              <p>Nos encargamos del cálculo y presentación de impuestos, asegurando el cumplimiento de las normativas fiscales vigentes.</p>
+              <div class="svc__more"><span>Ver servicio</span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+            <span class="svc__big">01</span>
+          </a>
+          <a class="svc" href="registros-contables.html" data-tilt>
+            <div class="svc__media"><span class="svc__num">02 / 06</span><img src="assets/img/web/servicios-5.jpg" alt="Registros contables" loading="lazy" data-svc-img width="1024" height="648"></div>
+            <div class="svc__body">
+              <h3>Registros contables</h3>
+              <p>Llevamos un registro detallado y actualizado de sus operaciones financieras para garantizar una contabilidad precisa.</p>
+              <div class="svc__more"><span>Ver servicio</span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+            <span class="svc__big">02</span>
+          </a>
+          <a class="svc" href="gestion-contable-cooperativas-agrarias.html" data-tilt>
+            <div class="svc__media"><span class="svc__num">03 / 06</span><img src="assets/img/web/3.jpg" alt="Gestión contable para cooperativas agrarias" loading="lazy" data-svc-img width="900" height="900"></div>
+            <div class="svc__body">
+              <h3>Gestión contable para cooperativas agrarias</h3>
+              <p>Ofrecemos soluciones especializadas para cooperativas, optimizando su estructura contable y administrativa.</p>
+              <div class="svc__more"><span>Ver servicio</span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+            <span class="svc__big">03</span>
+          </a>
+          <a class="svc" href="balances-para-bancos.html" data-tilt>
+            <div class="svc__media"><span class="svc__num">04 / 06</span><img src="assets/img/web/servicios-2.jpg" alt="Balances para bancos" loading="lazy" data-svc-img width="1024" height="648"></div>
+            <div class="svc__body">
+              <h3>Balances para bancos</h3>
+              <p>Elaboramos balances precisos y confiables para la presentación ante entidades bancarias.</p>
+              <div class="svc__more"><span>Ver servicio</span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+            <span class="svc__big">04</span>
+          </a>
+          <a class="svc" href="liquidacion-sueldos.html" data-tilt>
+            <div class="svc__media"><span class="svc__num">05 / 06</span><img src="assets/img/web/servicios-4.jpg" alt="Liquidación de sueldos" loading="lazy" data-svc-img width="1024" height="648"></div>
+            <div class="svc__body">
+              <h3>Liquidación de sueldos</h3>
+              <p>Nos ocupamos del cálculo y liquidación de sueldos, adaptándonos a la normativa laboral vigente.</p>
+              <div class="svc__more"><span>Ver servicio</span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+            <span class="svc__big">05</span>
+          </a>
+          <a class="svc" href="declaraciones-juradas.html" data-tilt>
+            <div class="svc__media"><span class="svc__num">06 / 06</span><img src="assets/img/web/servicios-3.jpg" alt="Declaraciones juradas (IRPF, IASS, FONASA)" loading="lazy" data-svc-img width="1024" height="648"></div>
+            <div class="svc__body">
+              <h3>Declaraciones juradas (IRPF, IASS, FONASA)</h3>
+              <p>Realizamos declaraciones juradas con precisión y adaptadas a las exigencias legales.</p>
+              <div class="svc__more"><span>Ver servicio</span><span class="svc__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+            <span class="svc__big">06</span>
+          </a>
+          <div class="services__end"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="call-to-action" data-theme="dark">
+      <div class="cta__media" id="ctaMedia"><img src="assets/img/web/estudio-blanco-negro.jpg" alt="Fachada del Estudio Tabeira de León &amp; Asoc." width="2400" height="1349"></div>
+      <div class="wrap cta__content">
+        <h3 class="display cta__title" data-split>Más de 10 años de compromiso y dedicación en servicios contables y administrativos</h3>
+        <a class="cta__btn" href="https://wa.me/59891994203" target="_blank" rel="noopener" data-magnetic><span>Hablemos</span></a>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section stats" id="stats" data-theme="light">
+      <div class="wrap stats__grid">
+        <div class="stats__media" data-clip><img src="assets/img/web/confianza.jpg" alt="Confianza" data-parallax="12" width="1080" height="1080"></div>
+        <div>
+          <div class="stats__head">
+            <div class="eyebrow" data-fade>En números</div>
+            <h3 class="display" data-split>Algunos datos de nuestro <em>estudio</em></h3>
+            <p data-fade>Contamos con una vasta cantidad de clientes y experiencia.</p>
+          </div>
+          <div class="counters" data-stagger>
+            <div class="counter"><div class="counter__num"><sup>+</sup><span data-count="100">100</span></div><div class="counter__label">Clientes Felices</div></div>
+            <div class="counter"><div class="counter__num"><span data-count="521">521</span></div><div class="counter__label">Proyectos Finalizados</div></div>
+            <div class="counter"><div class="counter__num"><span data-count="1453">1453</span></div><div class="counter__label">Horas de Asistencia</div></div>
+            <div class="counter"><div class="counter__num"><span data-count="7">7</span></div><div class="counter__label">Trabajadores</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section team" id="team" data-theme="dark">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow" data-fade>Equipo</div>
+          <h2 class="display sec-title" data-split>Nuestro <em>Equipo</em></h2>
+        </div>
+        <div class="team__grid">
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">01</span><img src="assets/img/web/vir.jpg" alt="Virginia" loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Virginia</h4><span>Director</span></div>
+            <div class="member__bar"></div>
+          </article>
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">02</span><img src="assets/img/web/marcelo.jpg" alt="Marcelo" loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Marcelo</h4><span>Auxiliar Contable, Director en Timbó Bienes Raíces</span></div>
+            <div class="member__bar"></div>
+          </article>
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">03</span><img src="assets/img/web/analia.jpg" alt="Analía" loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Analía</h4><span>Asistente</span></div>
+            <div class="member__bar"></div>
+          </article>
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">04</span><img src="assets/img/web/1.jpg" alt="Natalia Loza Fernández Chávez" loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Natalia Loza Fernández Chávez</h4><span>Escribana</span></div>
+            <div class="member__bar"></div>
+          </article>
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">05</span><img src="assets/img/web/2.jpg" alt="Cesar y Asoc." loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Cesar y Asoc.</h4><span>Estudio de Abogados</span></div>
+            <div class="member__bar"></div>
+          </article>
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">06</span><img src="assets/img/web/3.jpg" alt="Sr. Fabian Tabeira de León" loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Sr. Fabian Tabeira de León</h4><span>Técnico Agropecuario &amp; Productor</span></div>
+            <div class="member__bar"></div>
+          </article>
+          <article class="member" data-tilt data-team>
+            <div class="member__img"><span class="member__idx">07</span><img src="assets/img/web/4.jpg" alt="Daniel Rodríguez" loading="lazy" width="900" height="900"></div>
+            <div class="member__info"><h4>Daniel Rodríguez</h4><span>Arquitecto</span></div>
+            <div class="member__bar"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="portfolio" data-theme="dark">
+      <div class="fly" id="fly">
+        <div class="fly__title"><div><h2 class="display">Aiguá</h2><p>Galería — Nuestro entorno de trabajo</p></div></div>
+        <div class="fly__stage" id="flyStage"><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_8075.jpg" alt="" loading="lazy" width="2000" height="1500"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-1.jpg" alt="" loading="lazy" width="2000" height="1300"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-2.jpg" alt="" loading="lazy" width="1080" height="1080"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_7767.jpg" alt="" loading="lazy" width="2000" height="1500"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-3.jpg" alt="" loading="lazy" width="1080" height="1080"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_8071.jpg" alt="" loading="lazy" width="1200" height="1600"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_8074.jpg" alt="" loading="lazy" width="1200" height="1600"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_8078.jpg" alt="" loading="lazy" width="2000" height="1500"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_8073.jpg" alt="" loading="lazy" width="2000" height="1500"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-img_8077.jpg" alt="" loading="lazy" width="1200" height="1600"></div><div class="fly__item" data-fly><img src="assets/img/web/galeria-1b.jpg" alt="" loading="lazy" width="1080" height="1080"></div></div>
+        <div class="fly__veil"></div>
+      </div>
+      <div class="wrap">
+        <div class="gallery__head">
+          <div>
+            <div class="eyebrow" data-fade>Galería</div>
+            <h3 class="display" style="margin-top:20px" data-split>Aiguá — Nuestro entorno de <em>trabajo</em></h3>
+          </div>
+          <ul class="filters" id="filters">
+            <li><button class="is-active" data-filter="*">Todos</button></li>
+            <li><button data-filter="app">Oficina</button></li>
+            <li><button data-filter="product">Entorno</button></li>
+            <li><button data-filter="branding">Eventos</button></li>
+          </ul>
+        </div>
+        <div class="masonry" id="masonry"><figure data-cat="product"><img src="assets/img/web/galeria-img_8075.jpg" alt="Galería Tabeira de León — Entorno" loading="lazy" width="2000" height="1500"><figcaption>Entorno</figcaption></figure><figure data-cat="branding"><img src="assets/img/web/galeria-1.jpg" alt="Galería Tabeira de León — Eventos" loading="lazy" width="2000" height="1300"><figcaption>Eventos</figcaption></figure><figure data-cat="product"><img src="assets/img/web/galeria-2.jpg" alt="Galería Tabeira de León — Entorno" loading="lazy" width="1080" height="1080"><figcaption>Entorno</figcaption></figure><figure data-cat="branding"><img src="assets/img/web/galeria-img_7767.jpg" alt="Galería Tabeira de León — Eventos" loading="lazy" width="2000" height="1500"><figcaption>Eventos</figcaption></figure><figure data-cat="app"><img src="assets/img/web/galeria-3.jpg" alt="Galería Tabeira de León — Oficina" loading="lazy" width="1080" height="1080"><figcaption>Oficina</figcaption></figure><figure data-cat="app"><img src="assets/img/web/galeria-img_8071.jpg" alt="Galería Tabeira de León — Oficina" loading="lazy" width="1200" height="1600"><figcaption>Oficina</figcaption></figure><figure data-cat="app"><img src="assets/img/web/galeria-img_8074.jpg" alt="Galería Tabeira de León — Oficina" loading="lazy" width="1200" height="1600"><figcaption>Oficina</figcaption></figure><figure data-cat="app"><img src="assets/img/web/galeria-img_8078.jpg" alt="Galería Tabeira de León — Oficina" loading="lazy" width="2000" height="1500"><figcaption>Oficina</figcaption></figure><figure data-cat="app"><img src="assets/img/web/galeria-img_8073.jpg" alt="Galería Tabeira de León — Oficina" loading="lazy" width="2000" height="1500"><figcaption>Oficina</figcaption></figure><figure data-cat="branding"><img src="assets/img/web/galeria-img_8077.jpg" alt="Galería Tabeira de León — Eventos" loading="lazy" width="1200" height="1600"><figcaption>Eventos</figcaption></figure><figure data-cat=""><img src="assets/img/web/galeria-1b.jpg" alt="Galería Tabeira de León — Aiguá" loading="lazy" width="1080" height="1080"><figcaption>Aiguá</figcaption></figure></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" data-theme="light">
+      <div class="wrap">
+        <div class="eyebrow" data-fade>Contacto</div>
+        <h2 class="display contact__big" data-split>Hablemos<span class="red">.</span></h2>
+        <div class="contact__grid">
+          <div class="info" data-stagger>
+            <div class="info__item"><h3>Dirección</h3><p>Gral. Artigas 752, Aiguá 20500</p></div>
+            <div class="info__item"><h3>Celular</h3><a href="tel:+59891994203">+598 091 994 203</a></div>
+            <div class="info__item"><h3>Email</h3><a href="mailto:info@tabeiradeleon.com">info@tabeiradeleon.com</a></div>
+          </div>
+          <form class="form" action="https://formsubmit.co/info@tabeiradeleon.com" method="POST" data-fade>
+            <div class="field"><input id="f-name" type="text" name="name" placeholder=" " required><label for="f-name">Nombre Completo</label></div>
+            <div class="field"><input id="f-email" type="email" name="email" placeholder=" " required><label for="f-email">Ingrese su Email</label></div>
+            <div class="field field--full"><input id="f-subj" type="text" name="Asunto" placeholder=" " required><label for="f-subj">Asunto</label></div>
+            <div class="field field--full"><textarea id="f-msg" name="Mensaje" rows="5" placeholder=" " required></textarea><label for="f-msg">Escribe aquí..</label></div>
+            <button class="form__submit" type="submit">Enviar Mensaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </form>
+        </div>
+        <div class="map" data-clip>
+          <iframe title="Mapa — Gral. Artigas 752, Aiguá" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60781.259947800754!2d-54.78552488186307!3d-34.23679296858527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x950b27727d61db8d%3A0xf4d9cf85ff87fade!2sGral.%20Artigas%20752%2C%2020500%20Aigu%C3%A1%2C%20Departamento%20de%20Maldonado!5e0!3m2!1ses-419!2suy!4v1733618763902!5m2!1ses-419!2suy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <footer id="footer" class="footer dark-background">
-<!--
-    <div class="footer-top">
-      <div class="container">
-        <div class="row gy-4">
-          <div class="col-lg-4 col-md-6 footer-about">
-            <a href="index.html" class="logo d-flex align-items-center">
-              <span class="sitename">GP</span>
-            </a>
-            <div class="footer-contact pt-3">
-              <p>A108 Adam Street</p>
-              <p>New York, NY 535022</p>
-              <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-              <p><strong>Email:</strong> <span>info@example.com</span></p>
-            </div>
-            <div class="social-links d-flex mt-4">
-              <a href=""><i class="bi bi-twitter-x"></i></a>
-              <a href=""><i class="bi bi-facebook"></i></a>
-              <a href=""><i class="bi bi-instagram"></i></a>
-              <a href=""><i class="bi bi-linkedin"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-2 col-md-3 footer-links">
-            <h4>Useful Links</h4>
-            <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Home</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> About us</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Services</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Terms of service</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Privacy policy</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-2 col-md-3 footer-links">
-            <h4>Our Services</h4>
-            <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Web Design</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Web Development</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Product Management</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Marketing</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="#"> Graphic Design</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-4 col-md-12 footer-newsletter">
-            <h4>Our Newsletter</h4>
-            <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
-            <form action="forms/newsletter.php" method="post" class="php-email-form">
-              <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
-              <div class="loading">Loading</div>
-              <div class="error-message"></div>
-              <div class="sent-message">Your subscription request has been sent. Thank you!</div>
-            </form>
-          </div>
-
+  <!-- FOOTER -->
+  <footer class="footer" data-theme="dark">
+    <div class="wrap">
+      <div class="footer__top">
+        <div><p class="footer__claim">Asesoramiento y <em>soluciones</em>.</p></div>
+        <div>
+          <h4>Estudio</h4>
+          <ul><li><a href="#about">Nosotros</a></li><li><a href="#services">Servicios</a></li><li><a href="#portfolio">Clientes y experiencia</a></li><li><a href="#contact">Contacto</a></li></ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul><li>Gral. Artigas 752, Aiguá 20500</li><li><a href="tel:+59891994203">+598 091 994 203</a></li><li><a href="mailto:info@tabeiradeleon.com">info@tabeiradeleon.com</a></li></ul>
         </div>
       </div>
-    </div>-->
-
-    <div class="copyright">
-      <div class="container text-center">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">tabeiradeleon.com /</strong> <span>Todos los derechos reservados</span></p>
-        <div class="credits">
-          <!-- All the links in the footer should remain intact. -->
-          <!-- You can delete the links only if you've purchased the pro version. -->
-          <!-- Licensing information: https://bootstrapmade.com/license/ -->
-          <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-          Sitio web desarrollado por | <a href="https://digitalbuilders.net" style="color: rgb(213, 87, 87) !important;">Digital Builders</a> 
-        </div>
+      <div class="footer__giant" data-footer-giant>
+        <svg viewBox="4 4 298 299" aria-hidden="true"><path d="M50.5 4.5H302V256L251 205V56H102Z"/><path d="M49 56H102L251 205V258H49Z"/><path d="M4 56H45V262H251V303H4Z"/></svg>
+        <span>Tabeira de León</span>
+      </div>
+      <div class="footer__bottom">
+        <p>© Copyright <strong>tabeiradeleon.com</strong> / Todos los derechos reservados</p>
+        <p>Sitio web desarrollado por | <a href="https://digitalbuilders.net" target="_blank" rel="noopener">Digital Builders</a></p>
       </div>
     </div>
-
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <a href="https://wa.me/59891994203?text=Vengo%20de%20su%20sitio%20web%2C%20me%20interesa%20alguno%20de%20sus%20servicios" target="_blank" id="whatsapp-button">
-    <i class="fab fa-whatsapp"></i>
+  <a class="wa" href="https://wa.me/59891994203?text=Vengo%20de%20su%20sitio%20web%2C%20me%20interesa%20alguno%20de%20sus%20servicios" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75a13 13 0 0 0 6.36 1.62h.01C23.21 28.87 29 23.05 29 15.87 29 8.7 23.2 3 16.04 3Zm0 23.68h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.96 1.04 1.06-3.86-.26-.4a10.75 10.75 0 0 1-1.65-5.72c0-5.95 4.85-10.8 10.82-10.8 5.96 0 10.7 4.74 10.7 10.67 0 5.96-4.84 10.8-10.8 10.8Zm5.93-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.1-.51-.16-.73.16-.21.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.33-.16-1.38-.5-2.62-1.6a9.85 9.85 0 0 1-1.82-2.26c-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.78.25 1.48.21 2.04.13.62-.1 1.92-.79 2.19-1.55.27-.76.27-1.42.19-1.55-.08-.14-.3-.22-.62-.38Z"/></svg>
   </a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Cerrar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+    <img src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  </div>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <div class="cursor" id="cursor"><div class="cursor__dot"></div><div class="cursor__ring"><span></span></div></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="assets/vendor/gsap/gsap.min.js"></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/gsap/SplitText.min.js"></script>
+  <script src="assets/vendor/lenis/lenis.min.js"></script>
+  <script src="assets/js/tdl.js"></script>
+  <script type="module" src="assets/js/logo3d.js"></script>
 </body>
-
 </html>
