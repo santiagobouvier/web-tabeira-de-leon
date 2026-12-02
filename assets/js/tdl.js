@@ -367,10 +367,21 @@
     if ($('#progress')) gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
     // Tema de la cabecera según sección
-    $$('[data-theme]').forEach((sec) => {
-      ScrollTrigger.create({ trigger: sec, start: 'top 42px', end: 'bottom 42px',
-        onToggle: (self) => { if (self.isActive && header) header.classList.toggle('on-light', sec.dataset.theme === 'light'); } });
-    });
+    // (se mira qué sección está realmente debajo de la cabecera)
+    if (header) {
+      let ticking = false;
+      const probe = () => {
+        ticking = false;
+        const els = document.elementsFromPoint(window.innerWidth / 2, 42);
+        const sec = els.map((e) => !header.contains(e) && e.closest('[data-theme]')).find(Boolean);
+        if (sec) header.classList.toggle('on-light', sec.dataset.theme === 'light');
+      };
+      const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(probe); } };
+      ScrollTrigger.addEventListener('refresh', req);
+      window.addEventListener('scroll', req, { passive: true });
+      if (lenis) lenis.on('scroll', req);
+      req();
+    }
 
     // Enlace activo
     $$('.nav a[href^="#"]').forEach((a) => {
