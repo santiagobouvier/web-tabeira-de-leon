@@ -352,11 +352,11 @@
     };
     paint();
     if (reduce) return;
-    // las fotos recorren todo el tramo fijado; "Aiguá" se va mientras pasan las últimas
+    // igual que el original, pero "Aiguá" se va junto con la última foto (sin espera al final)
     gsap.timeline({ scrollTrigger: { trigger: fly, start: 'top top', end: '+=190%', pin: true, scrub: 0.6, anticipatePin: 1 } })
       .to(state, { z: total, ease: 'none', duration: 1, onUpdate: paint }, 0)
-      .fromTo('.fly__title', { scale: 0.9, opacity: 0.6 }, { scale: 1.1, opacity: 1, ease: 'none', duration: 0.15 }, 0)
-      .to('.fly__title', { scale: 1.3, opacity: 0, ease: 'none', duration: 0.2 }, 0.2);
+      .fromTo('.fly__title', { scale: 0.85, opacity: 0.2 }, { scale: 1.2, opacity: 1, ease: 'none', duration: 0.9 }, 0)
+      .to('.fly__title', { opacity: 0, ease: 'none', duration: 0.1 }, 0.9);
   }
 
   function buildMarquee() {
