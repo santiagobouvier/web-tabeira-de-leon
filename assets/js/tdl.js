@@ -341,10 +341,11 @@
     };
     paint();
     if (reduce) return;
-    gsap.timeline({ scrollTrigger: { trigger: fly, start: 'top top', end: '+=' + (items.length * 42) + '%', pin: true, scrub: 1, anticipatePin: 1 } })
-      .to(state, { z: total, ease: 'none', onUpdate: paint }, 0)
-      .fromTo('.fly__title', { scale: 0.85, opacity: 0.2 }, { scale: 1.2, opacity: 1, ease: 'none' }, 0)
-      .to('.fly__title', { opacity: 0, ease: 'none', duration: 0.15 }, 0.85);
+    // las fotos recorren todo el tramo fijado; "Aiguá" se va mientras pasan las últimas
+    gsap.timeline({ scrollTrigger: { trigger: fly, start: 'top top', end: '+=' + (items.length * 32) + '%', pin: true, scrub: 1, anticipatePin: 1 } })
+      .to(state, { z: total, ease: 'none', duration: 1, onUpdate: paint }, 0)
+      .fromTo('.fly__title', { scale: 0.85, opacity: 0.25 }, { scale: 1.1, opacity: 1, ease: 'none', duration: 0.35 }, 0)
+      .to('.fly__title', { scale: 1.25, opacity: 0, ease: 'none', duration: 0.3 }, 0.5);
   }
 
   function buildMarquee() {

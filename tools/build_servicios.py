@@ -88,7 +88,7 @@ def page(i, fname, label, img):
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" data-lenis-prevent>
     <ul>
       <li><a href="index.html#hero">Inicio <small>01</small></a></li>
       <li><a href="index.html#about">Nosotros <small>02</small></a></li>
@@ -97,6 +97,7 @@ def page(i, fname, label, img):
       <li><a href="index.html#contact">Contacto <small>05</small></a></li>
     </ul>
     <div class="mobile-menu__foot">
+      <a class="mobile-menu__cta" href="https://wa.me/59891994203" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Hablemos por WhatsApp</a>
       <span>Gral. Artigas 752, Aiguá 20500</span>
       <a href="tel:+59891994203">+598 091 994 203</a>
       <a href="mailto:info@tabeiradeleon.com">info@tabeiradeleon.com</a>
