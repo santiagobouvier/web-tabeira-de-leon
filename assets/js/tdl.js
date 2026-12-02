@@ -71,7 +71,7 @@
     const rx = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3' });
     window.addEventListener('pointermove', (e) => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
     document.addEventListener('pointerover', (e) => {
-      const v = e.target.closest('.masonry figure, .svc, .member');
+      const v = e.target.closest('.masonry figure, [data-fly], .svc, .member');
       const l = e.target.closest('a, button, input, textarea, label');
       cursor.classList.toggle('is-view', !!v);
       cursor.classList.toggle('is-link', !v && !!l);
@@ -110,13 +110,16 @@
     let list = [], idx = 0;
     const show = (i) => { idx = (i + list.length) % list.length; img.src = list[idx].querySelector('img').src; img.alt = list[idx].querySelector('img').alt; };
     const open = (fig) => {
-      list = $$('.masonry figure').filter((f) => !f.classList.contains('is-hidden'));
+      list = $$('.masonry figure, [data-fly]').filter((f) => !f.classList.contains('is-hidden'));
       show(list.indexOf(fig));
       lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false');
       if (lenis) lenis.stop();
     };
     const close = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start(); };
-    $$('.masonry figure').forEach((f) => f.addEventListener('click', () => open(f)));
+    $$('.masonry figure, [data-fly]').forEach((f) => {
+      f.addEventListener('click', () => open(f));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); } });
+    });
     $('.lightbox__close', lb).addEventListener('click', close);
     $('.lightbox__nav--prev', lb).addEventListener('click', () => show(idx - 1));
     $('.lightbox__nav--next', lb).addEventListener('click', () => show(idx + 1));
@@ -208,7 +211,16 @@
   /* ---------- Home ---------- */
   function heroPose() {
     const w = window.innerWidth, h = window.innerHeight;
-    if (w < 900) return { x: 0, y: h > w ? -0.23 : -0.14, size: h > w ? 0.5 : 0.4 };
+    if (w < 900 && h > w) {
+      // celular vertical: el logo ocupa solo el espacio libre entre la cabecera y el texto
+      const top = (header ? header.offsetHeight : 72) + 10;
+      const kick = $('.hero__kicker');
+      const bottom = kick ? kick.getBoundingClientRect().top + window.scrollY - 18 : h * 0.42;
+      const avail = Math.max(90, bottom - top);
+      const sizePx = Math.min(avail * 0.8, w * 0.58);
+      return { x: 0, y: ((top + bottom) / 2 - h / 2) / h, size: sizePx / Math.min(w, h) };
+    }
+    if (w < 900) return { x: 0.3, y: -0.1, size: 0.34 };
     return { x: 0.25, y: -0.17, size: 0.42 };
   }
 
@@ -227,10 +239,16 @@
       mm.add({ desk: '(min-width: 900px)', mob: '(max-width: 899px)' }, (ctx) => {
         const { desk } = ctx.conditions;
         const tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=130%', scrub: 1, pin: true, anticipatePin: 1 } });
-        tl.to(L, { explode: 1, rotY: desk ? 0.75 : 0.6, rotX: 0.42, rotZ: -0.06, x: desk ? 0.04 : 0, y: desk ? 0 : -0.04, size: desk ? 0.48 : 0.72, ease: 'none' }, 0)
-          .to('[data-hero-content]', { yPercent: -18, opacity: 0, ease: 'none' }, 0)
-          .to('[data-hero-bg]', { scale: 1.45, opacity: 0.05, ease: 'none' }, 0)
-          .to('.hero__grid', { opacity: 0, ease: 'none' }, 0);
+        if (desk) tl.to(L, { explode: 1, rotY: 0.75, rotX: 0.42, rotZ: -0.06, x: 0.04, y: 0, size: 0.48, ease: 'none', duration: 1 }, 0);
+        else {
+          // en celular el logo baja recién cuando el texto ya desapareció
+          tl.to(L, { explode: 1, rotY: 0.6, rotX: 0.42, rotZ: -0.06, ease: 'none', duration: 1 }, 0)
+            .to(L, { x: 0, y: -0.02, size: 0.62, ease: 'none', duration: 0.68 }, 0.32);
+        }
+        tl
+          .to('[data-hero-content]', { yPercent: desk ? -18 : -10, opacity: 0, ease: 'none', duration: desk ? 1 : 0.3 }, 0)
+          .to('[data-hero-bg]', { scale: 1.45, opacity: 0.05, ease: 'none', duration: 1 }, 0)
+          .to('.hero__grid', { opacity: 0, ease: 'none', duration: 1 }, 0);
       });
     }
 

@@ -377,7 +377,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .member:hover .member__bar::after { transform: scaleX(1); }
 
 /* ---------------- GALLERY ---------------- */
-.gallery { background: var(--ink); color: var(--paper); padding-top: 0; }
+.gallery { background: var(--ink); color: var(--paper); padding: 0; }
+.fly__item { cursor: zoom-in; }
 .fly { position: relative; height: 100vh; height: 100svh; overflow: hidden; perspective: 900px; perspective-origin: 50% 50%; }
 .fly__stage { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .fly__item { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform, opacity; }
@@ -416,7 +417,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------------- CONTACT ---------------- */
 .contact { background: var(--paper); color: var(--ink); }
-.contact__big { font-size: clamp(76px, 15vw, 280px); letter-spacing: -.04em; margin: 18px 0 clamp(40px, 7vh, 90px); }
+.contact__big { font-size: clamp(56px, 15vw, 280px); letter-spacing: -.04em; margin: 18px 0 clamp(40px, 7vh, 90px); }
 .contact__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 110px); }
 .info { display: grid; gap: 0; border-top: 1px solid var(--line-light); align-content: start; }
 .info__item { padding: 24px 0; border-bottom: 1px solid var(--line-light); display: grid; gap: 6px; }
@@ -537,6 +538,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (max-width: 900px) {
   :root { --header-h: 72px; }
+  .hero { min-height: 500px; }
+  .hero__content { padding-bottom: 22px; }
+  .hero__kicker { margin-bottom: 14px; font-size: 10px; letter-spacing: .22em; }
+  .hero__title { font-size: 15vw; }
+  .hero__sub { font-size: 20px; margin-top: 10px; }
+  .pillars { margin-top: 20px; }
+  .pillar { padding: 12px 0 2px; font-size: 15px; }
+  .pillar + .pillar::before { top: 14px; }
   body { font-size: 16px; }
   .brand__word { height: 18px; }
   .brand__mark { width: 32px; height: 32px; }
@@ -564,6 +573,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .page-hero { min-height: 74vh; }
 }
 @media (max-width: 560px) {
+  .contact__big { font-size: 19vw; }
+  .fly__title p { font-size: 10px; letter-spacing: .2em; padding: 0 28px; line-height: 1.8; }
   .hero__title { font-size: 17.5vw; }
   .counter:nth-child(even) { padding-left: 18px; }
   .counter:nth-child(odd) { padding-right: 14px; }
