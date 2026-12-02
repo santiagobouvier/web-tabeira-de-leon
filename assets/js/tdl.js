@@ -342,10 +342,10 @@
     paint();
     if (reduce) return;
     // las fotos recorren todo el tramo fijado; "Aiguá" se va mientras pasan las últimas
-    gsap.timeline({ scrollTrigger: { trigger: fly, start: 'top top', end: '+=' + (items.length * 32) + '%', pin: true, scrub: 1, anticipatePin: 1 } })
+    gsap.timeline({ scrollTrigger: { trigger: fly, start: 'top top', end: '+=190%', pin: true, scrub: 0.6, anticipatePin: 1 } })
       .to(state, { z: total, ease: 'none', duration: 1, onUpdate: paint }, 0)
-      .fromTo('.fly__title', { scale: 0.85, opacity: 0.25 }, { scale: 1.1, opacity: 1, ease: 'none', duration: 0.35 }, 0)
-      .to('.fly__title', { scale: 1.25, opacity: 0, ease: 'none', duration: 0.3 }, 0.5);
+      .fromTo('.fly__title', { scale: 0.9, opacity: 0.6 }, { scale: 1.1, opacity: 1, ease: 'none', duration: 0.15 }, 0)
+      .to('.fly__title', { scale: 1.3, opacity: 0, ease: 'none', duration: 0.2 }, 0.2);
   }
 
   function buildMarquee() {
