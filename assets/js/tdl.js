@@ -69,7 +69,8 @@
     const dot = $('.cursor__dot', cursor), ring = $('.cursor__ring', cursor), label = $('.cursor__ring span', cursor);
     const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' }), dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
     const rx = gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+    window.addEventListener('pointermove', (e) => { cursor.classList.add('is-on'); dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+    document.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
     document.addEventListener('pointerover', (e) => {
       const v = e.target.closest('.masonry figure, [data-fly], .svc, .member');
       const l = e.target.closest('a, button, input, textarea, label');
