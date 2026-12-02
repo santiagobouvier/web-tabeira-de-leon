@@ -60,6 +60,16 @@
     if (!document.body.classList.contains('menu-open')) header.classList.toggle('is-hidden', down);
     lastY = y;
   };
+  const toTop = $('#toTop');
+  if (toTop) {
+    const tt = (y) => toTop.classList.toggle('is-on', y > window.innerHeight * 0.8);
+    if (lenis) lenis.on('scroll', ({ scroll }) => tt(scroll));
+    else window.addEventListener('scroll', () => tt(window.scrollY), { passive: true });
+    toTop.addEventListener('click', () => {
+      if (lenis) lenis.scrollTo(0, { duration: 1.8 });
+      else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
   if (lenis) lenis.on('scroll', ({ scroll }) => onScrollHeader(scroll));
   else window.addEventListener('scroll', () => onScrollHeader(window.scrollY), { passive: true });
 
