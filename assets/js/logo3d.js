@@ -100,15 +100,25 @@ function init() {
 
   // ---- Tamaño ----
   let W = 0, H = 0;
+  // resolución: arranca alta y baja sola si el equipo no llega a 60 fps
+  let dprCap = window.innerWidth < 800 ? 1.5 : 1.75;
+  let lastW = 0;
   function resize() {
     W = window.innerWidth; H = window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < 800 ? 1.5 : 1.75));
+    lastW = W;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
   }
   resize();
-  window.addEventListener('resize', resize);
+  // en celular la barra del navegador cambia la altura al scrollear: solo redimensionar si cambia el ancho
+  let rzT;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzT);
+    if (window.innerWidth !== lastW || window.innerWidth >= 800) resize();
+    else rzT = setTimeout(resize, 300);
+  });
 
   // ---- Puntero ----
   const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -128,8 +138,19 @@ function init() {
   document.documentElement.classList.add('has-webgl');
   window.dispatchEvent(new Event('tdl:gl-ready'));
 
+  // copia suavizada del estado: el logo sigue al scroll con inercia propia, nunca a los saltos
+  const KEYS = ['assemble', 'explode', 'rotX', 'rotY', 'rotZ', 'x', 'y', 'size'];
+  const V = {}; KEYS.forEach((k) => { V[k] = S[k]; });
+  let slow = 0, fast = 0, lastOp = -1, lastHand = -1;
+
   function frame() {
-    const t = clock.getElapsedTime();
+    const dt = Math.min(clock.getDelta(), 0.1);
+    const t = clock.elapsedTime;
+    const kS = 1 - Math.exp(-dt * 7);
+    KEYS.forEach((k) => { V[k] += (S[k] - V[k]) * kS; });
+    // ajuste automático de resolución
+    if (dt > 0.024) { slow++; fast = 0; } else { fast++; if (fast > 30) slow = Math.max(0, slow - 1); }
+    if (slow > 20 && dprCap > 1) { dprCap = Math.max(1, dprCap - 0.25); slow = 0; resize(); }
     const land = S.land;
     const free = 1 - land;
 
@@ -139,8 +160,8 @@ function init() {
     const pxToWorld = visH / H;
 
     // posición libre (fracciones del viewport)
-    const freeScale = (S.size * Math.min(visW, visH)) / LOGO_W;
-    let px = S.x * visW, py = -S.y * visH, sc = freeScale;
+    const freeScale = (V.size * Math.min(visW, visH)) / LOGO_W;
+    let px = V.x * visW, py = -V.y * visH, sc = freeScale;
 
     // posición del hueco en "Nosotros"
     if (land > 0 && slot) {
@@ -154,19 +175,19 @@ function init() {
 
     ptr.sx += (ptr.x - ptr.sx) * 0.05;
     ptr.sy += (ptr.y - ptr.sy) * 0.05;
-    const idle = free * (1 - S.explode * 0.6);
+    const idle = free * (1 - V.explode * 0.6);
 
     // la cara frontal queda en el plano z = 0 para que el tamaño en pantalla sea exacto
     logo.position.set(px, py, -FRONT * sc * land);
     logo.scale.setScalar(sc);
     logo.rotation.set(
-      (S.rotX + ptr.sy * 0.22 + Math.sin(t * 0.6) * 0.04 * idle) * free,
-      (S.rotY + ptr.sx * 0.32 + Math.sin(t * 0.4) * 0.08 * idle) * free,
-      (S.rotZ) * free
+      (V.rotX + ptr.sy * 0.22 + Math.sin(t * 0.6) * 0.04 * idle) * free,
+      (V.rotY + ptr.sx * 0.32 + Math.sin(t * 0.4) * 0.08 * idle) * free,
+      (V.rotZ) * free
     );
 
-    const ex = S.explode * free;
-    const intro = 1 - S.assemble;
+    const ex = V.explode * free;
+    const intro = 1 - V.assemble;
     pieces.forEach((h, i) => {
       const home = h.userData.home;
       const E = EXPLODE[i], I = INTRO[i];
@@ -182,9 +203,9 @@ function init() {
 
     // al aterrizar: el SVG exacto toma el relevo (color de marca idéntico)
     const hand = smooth(0.9, 1, land);
-    if (slotSvg) slotSvg.style.opacity = String(hand);
+    if (slotSvg && hand !== lastHand) { slotSvg.style.opacity = String(hand); lastHand = hand; }
     const op = S.opacity * (1 - hand);
-    canvas.style.opacity = String(op);
+    if (op !== lastOp) { canvas.style.opacity = String(op); lastOp = op; }
 
     if (op > 0.002) renderer.render(scene, camera);
     requestAnimationFrame(frame);

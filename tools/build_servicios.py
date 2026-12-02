@@ -61,7 +61,7 @@ def page(i, fname, label, img):
   <link rel="apple-touch-icon" href="assets/img/logo-solo.png">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tdl.css?v=202612022200">
+  <link rel="stylesheet" href="assets/css/tdl.css?v=202612022300">
 </head>
 <body class="is-loading">
 
@@ -177,7 +177,7 @@ def page(i, fname, label, img):
   <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/gsap/SplitText.min.js"></script>
   <script src="assets/vendor/lenis/lenis.min.js"></script>
-  <script src="assets/js/tdl.js?v=202612022200"></script>
+  <script src="assets/js/tdl.js?v=202612022300"></script>
 </body>
 </html>
 '''

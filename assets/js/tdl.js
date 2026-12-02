@@ -16,11 +16,17 @@
 
   if (!window.gsap) { document.body.classList.remove('is-loading'); const p = $('#preloader'); if (p) p.remove(); return; }
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  // en celular, no recalcular todo cuando aparece/desaparece la barra del navegador
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, wheelMultiplier: 1 });
+    // scroll suave y controlado también al tocar (celular): sin saltos ni inercia exagerada
+    lenis = new Lenis({
+      lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.85,
+      syncTouch: true, syncTouchLerp: 0.085, touchInertiaMultiplier: 18, touchMultiplier: 1,
+    });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -249,7 +255,7 @@
       const mm = gsap.matchMedia();
       mm.add({ desk: '(min-width: 900px)', mob: '(max-width: 899px)' }, (ctx) => {
         const { desk } = ctx.conditions;
-        const tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=130%', scrub: 1, pin: true, anticipatePin: 1 } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=130%', scrub: 0.4, pin: true, anticipatePin: 1 } });
         if (desk) tl.to(L, { explode: 1, rotY: 0.75, rotX: 0.42, rotZ: -0.06, x: 0.04, y: 0, size: 0.48, ease: 'none', duration: 1 }, 0);
         else {
           // en celular el logo baja recién cuando el texto ya desapareció
