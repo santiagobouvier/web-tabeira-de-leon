@@ -504,7 +504,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wa:hover { transform: scale(1.08) rotate(-6deg); }
 .wa svg { width: 30px; height: 30px; }
 .totop {
-  position: fixed; right: 94px; bottom: 30px; z-index: 65; width: 44px; height: 44px; border-radius: 50%;
+  position: fixed; left: 22px; bottom: 30px; z-index: 65; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid rgba(243,238,232,.22); background: rgba(13,11,11,.78); color: var(--paper);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   display: grid; place-items: center; cursor: pointer; padding: 0;
@@ -628,7 +628,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .masonry { columns: 1; }
   .logo-chip { width: 170px; height: 88px; }
   .wa { width: 54px; height: 54px; right: 16px; bottom: 16px; }
-  .totop { right: 82px; bottom: 21px; }
+  .totop { left: 16px; bottom: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
